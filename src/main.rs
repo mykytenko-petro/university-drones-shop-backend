@@ -1,22 +1,15 @@
-pub mod core;
-pub mod features;
+use std::io;
 
-use core::config::{HOST, PORT};
-
-use axum::{
-    routing::get,
-    Router,
-};
+use university_drones_shop_backend::{app, config::Config, state::AppState};
 
 #[tokio::main]
-async fn main() {
-    let router = Router::new().route("/", get(|| async { "Hello, World!" }));
+async fn main() -> io::Result<()> {
+    let config = Config::from_env();
+    let state = AppState::new(config.clone());
 
-    let url = format!("{}:{}", HOST, PORT);
+    let listener = tokio::net::TcpListener::bind((config.host.as_str(), config.port)).await?;
+    let local_addr = listener.local_addr()?;
+    println!("running derver on: http://{}", local_addr);
 
-    let listener = tokio::net::TcpListener::bind(&url).await.unwrap();
-
-    println!("running derver on: http://{}", url);
-
-    axum::serve(listener, router).await.unwrap();
+    axum::serve(listener, app(state)).await
 }
