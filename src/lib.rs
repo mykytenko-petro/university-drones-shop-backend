@@ -7,7 +7,7 @@ pub mod state;
 use state::AppState;
 
 pub fn app(state: AppState) -> Router {
-    Router::new()
-        .nest("/health", health::router())
-        .with_state(state)
+	Router::new()
+		.nest("/health", health::router())
+		.with_state(state)
 }
