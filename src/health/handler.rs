@@ -8,7 +8,7 @@ pub async fn health() -> impl IntoResponse {
 		StatusCode::OK,
 		Json(HealthResponse {
 			status: "ok",
-			timestamp: Utc::now()	
-		})
+			timestamp: Utc::now(),
+		}),
 	)
 }

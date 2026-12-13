@@ -15,10 +15,7 @@ async fn main() -> io::Result<()> {
 
 	sqlx::migrate!("./migrations").run(&db).await.unwrap();
 
-	let state = AppState::new(
-		config.clone(),
-		db
-	);
+	let state = AppState::new(config.clone(), db);
 
 	let listener = tokio::net::TcpListener::bind((config.host.as_str(), config.port)).await?;
 	let local_addr = listener.local_addr()?;

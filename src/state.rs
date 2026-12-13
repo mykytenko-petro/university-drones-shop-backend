@@ -10,9 +10,6 @@ pub struct AppState {
 
 impl AppState {
 	pub fn new(config: Config, db: PgPool) -> Self {
-		Self {
-			config,
-			db
-		}
+		Self { config, db }
 	}
 }
