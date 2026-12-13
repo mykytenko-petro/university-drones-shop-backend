@@ -10,6 +10,7 @@ tower-http = { version = "0.6", features = ["cors", "trace"] }
 
 sqlx = { version = "0.8", features = [
     "runtime-tokio-rustls",
+    "tls-rustls",
     "postgres",
     "macros",
     "uuid",

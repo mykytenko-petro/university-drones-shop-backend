@@ -4,6 +4,7 @@ use std::env;
 pub struct Config {
 	pub host: String,
 	pub port: u16,
+	pub database_url: String,
 }
 
 impl Config {
@@ -15,6 +16,12 @@ impl Config {
 			.map(|p| p.parse::<u16>().expect("PORT must be a valid u16"))
 			.unwrap_or(2232);
 
-		Self { host, port }
+		let database_url = env::var("DATABASE_URL").expect("Provide database url");
+
+		Self {
+			host,
+			port,
+			database_url,
+		}
 	}
 }

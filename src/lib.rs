@@ -1,8 +1,8 @@
 use axum::Router;
 
 pub mod config;
-pub mod health;
 pub mod state;
+pub mod health;
 
 use state::AppState;
 
