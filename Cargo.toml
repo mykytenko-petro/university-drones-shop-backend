@@ -31,3 +31,4 @@ validator = { version = "0.18", features = ["derive"] }
 dotenvy = "0.15"
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+thiserror = "2.0.21"
